@@ -65,9 +65,10 @@ class TestDocumentacao(unittest.TestCase):
         for m in motivos:
             self.assertTrue(f"`{m}`" in manual, f"motivo de sonda_encerrada «{m}» não está no MANUAL")
 
-    def test_contagem_de_testes_do_manual(self):
+    def test_contagem_de_testes_do_manual_e_do_readme(self):
         n = unittest.defaultTestLoader.discover(str(RAIZ / "tests")).countTestCases()
-        self.assertTrue(f"{n} testes" in ler("MANUAL.md"), f"o MANUAL deve dizer «{n} testes»")
+        for doc in ("MANUAL.md", "README.md"):
+            self.assertTrue(f"{n} testes" in " ".join(ler(doc).split()), f"{doc} deve dizer «{n} testes»")
 
     def test_documentos_da_raiz_estao_no_readme(self):
         readme = ler("README.md")

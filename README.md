@@ -20,7 +20,9 @@ registro aparece como lacuna no relatório, nunca como disponibilidade.
 
 O que mede a cada rodada: 2 controles de internet (Google, Cloudflare) e
 6 alvos do PNCP — o portal (`/app/`) e 5 endpoints públicos (contratações,
-contratos, atas, PCA, itens da compra). Cada medição usa `curl.exe` e
+contratos, atas, PCA, itens da compra).
+Desde a 1.10.2 as consultas vão a `www.pncp.gov.br`: o certificado do PNCP não cobre o nome sem `www` desde
+19/12/2026. Cada medição usa `curl.exe` e
 guarda DNS, TCP, TLS, tempo até o primeiro byte e tempo total.
 
 ## Diagramas
@@ -101,7 +103,7 @@ Para medir o **seu** órgão em vez do de teste, troque `cnpj_teste` e
 `compra_teste` no `config.json` (o [MANUAL](MANUAL.md#órgão-e-compra-de-teste)
 mostra como achar uma compra).
 
-Testes: `.venv\Scripts\python.exe -m unittest discover -s tests` (118
+Testes: `.venv\Scripts\python.exe -m unittest discover -s tests` (131
 testes — medição real via `curl.exe` contra servidor HTTP falso,
 classificação de erros, máquina de estados, lacunas, relatório).
 
