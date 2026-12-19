@@ -95,7 +95,7 @@ Definidos em `config.json` (chave `alvos`). Os padrões:
 |---|---|---|---|
 | `ctrl_google` | controle | `https://www.google.com/generate_204` | corpo vazio (`google_204`) |
 | `ctrl_cloudflare` | controle | `https://www.cloudflare.com/cdn-cgi/trace` (por IPv4) | linha `ip=` (`cloudflare_trace`); o `ip=` vira o `ip_publico` da rodada |
-| `portal` | portal | `https://pncp.gov.br/app/` | HTML (`<html`, > 2000 bytes) |
+| `portal` | portal | `https://www.pncp.gov.br/app/` | HTML (`<html`, > 2000 bytes) |
 | `api_contratacoes` | api | `/api/consulta/v1/contratacoes/publicacao` (ontem→hoje, modalidade 6) | `{"data": [...]}` |
 | `api_contratos` | api | `/api/consulta/v1/contratos/atualizacao` (30 dias, um CNPJ) | `{"data": [...]}` |
 | `api_atas` | api | `/api/consulta/v1/atas/atualizacao` (30 dias, um CNPJ) | `{"data": [...]}` |
@@ -137,7 +137,7 @@ e reinicie a sonda:
   item da resposta:
 
   ```bat
-  curl.exe -s -A "Mozilla/5.0" "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20260901&dataFinal=20260920&codigoModalidadeContratacao=6&cnpj=SEU_CNPJ&pagina=1&tamanhoPagina=10"
+  curl.exe -s -A "Mozilla/5.0" "https://www.pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20260901&dataFinal=20260920&codigoModalidadeContratacao=6&cnpj=SEU_CNPJ&pagina=1&tamanhoPagina=10"
   ```
 
   Se vier vazio, tente outra modalidade (`codigoModalidadeContratacao`) ou

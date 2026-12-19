@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [Não publicado]
+
+### Changed
+- A Sonda passa a consultar `www.pncp.gov.br`. Desde 19/12/2026 o certificado do PNCP só vale para o nome com `www`, e
+  o endereço sem `www` falhava na verificação TLS (`certificado`, curl 60). A verificação continua ligada. As falhas de
+  19/12 a partir das 05:57 são desse endereço, não do PNCP inteiro; a Sonda deixa de registrar quando ele for corrigido.
+
 ## [1.10.1] — 2026-11-24
 
 ### Added

@@ -35,8 +35,8 @@ CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # armadilha: sem 
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/120.0 Safari/537.36 SondaPNCP/1.0")
-_API = "https://pncp.gov.br/api/consulta/v1"
-_PNCP = "https://pncp.gov.br/api/pncp/v1"
+_API = "https://www.pncp.gov.br/api/consulta/v1"
+_PNCP = "https://www.pncp.gov.br/api/pncp/v1"
 
 # Limiares de "lento" iniciais são generosos: a linha de base é desconhecida.
 # Recalibrar pelo p95 do relatório após ~7 dias de dados.
@@ -47,7 +47,7 @@ ALVOS_PADRAO = [
      "url": "https://www.cloudflare.com/cdn-cgi/trace", "limiar_lento_ms": 4000, "accept": "*/*",
      "ipv4": True},  # o PNCP só tem IPv4: assim o `ip=` do trace é o IP público com que a sonda chega ao PNCP
     {"id": "portal", "nome": "Portal PNCP", "tipo": "portal", "validar": "html",
-     "url": "https://pncp.gov.br/app/", "limiar_lento_ms": 4000, "accept": "text/html"},
+     "url": "https://www.pncp.gov.br/app/", "limiar_lento_ms": 4000, "accept": "text/html"},
     {"id": "api_contratacoes", "nome": "API consulta: contratações", "tipo": "api", "validar": "json_data",
      "url": f"{_API}/contratacoes/publicacao?dataInicial={{ontem}}&dataFinal={{hoje}}"
             "&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=10", "limiar_lento_ms": 5000},

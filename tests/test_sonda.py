@@ -595,7 +595,7 @@ class TestOrgaoDeTeste(Base):
     def test_padrao_gera_as_mesmas_urls_de_sempre(self):
         itens = [x for x in core.ALVOS_PADRAO if x["id"] == "api_itens"][0]
         self.assertEqual(core.expandir_url(itens["url"]),
-                         "https://pncp.gov.br/api/pncp/v1/orgaos/83102277000152/compras/2026/495/itens"
+                         "https://www.pncp.gov.br/api/pncp/v1/orgaos/83102277000152/compras/2026/495/itens"
                          "?pagina=1&tamanhoPagina=10")
         atas = [x for x in core.ALVOS_PADRAO if x["id"] == "api_atas"][0]
         self.assertIn("&cnpj=83102277000152&", core.expandir_url(atas["url"]))
