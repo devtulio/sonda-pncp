@@ -89,7 +89,9 @@ rodada? Atualize o JSON e regenere. Os diagramas ilustram: não são contrato
 
 ## Alvos
 
-Definidos em `config.json` (chave `alvos`). Os padrões:
+Definidos em `config.json` (chave `alvos`). O endereço é `www.pncp.gov.br` porque, desde 19/12/2026, o certificado do
+PNCP não cobre o nome sem `www`; um `config.json` antigo com o endereço padrão sem `www` é ajustado ao carregar (o
+arquivo não é reescrito), e endereço personalizado fica como está. Os padrões:
 
 | `id` | Tipo | O que consulta | Valida |
 |---|---|---|---|
@@ -609,7 +611,7 @@ primeiro é da API de Integração; a API de Consulta não tem endpoint de itens
 .venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-130 testes: a medição usa o `curl.exe` de verdade contra um servidor HTTP
+131 testes: a medição usa o `curl.exe` de verdade contra um servidor HTTP
 falso local (200, 204, 429, 503, 404, timeout, corpo inválido, conexão
 derrubada/recusada/DNS); a máquina de estados, as lacunas, o encerramento
 no meio da rodada, o registro ausente e o relatório rodam com relógio e

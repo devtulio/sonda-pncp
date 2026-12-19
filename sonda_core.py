@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, UTC
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSAO = "1.10.1"
+VERSAO = "1.10.2"
 FALHAS = {"erro_http", "erro_rede", "timeout", "corpo_invalido"}  # falha do lado do alvo
 OKS = {"ok", "lento"}  # resposta válida (lento = válida, porém acima do limiar)
 # erro_local: problema do LADO da sonda (disco cheio, permissão), não do alvo — fora de FALHAS e OKS,
@@ -113,6 +113,15 @@ def _gravar_json(arq, obj):
     os.replace(tmp, arq)
 
 
+def _passar_para_www(cfg):
+    """O `config.json` gravado até a 1.10.1 guarda os endereços sem `www`, que o certificado do PNCP deixou de cobrir em
+    19/12/2026. Troca em memória só o endereço idêntico ao padrão antigo; endereço personalizado fica como está."""
+    antigas = {a["url"].replace("//www.pncp.", "//pncp."): a["url"] for a in CONFIG_PADRAO["alvos"]}
+    for a in cfg["alvos"] if isinstance(cfg.get("alvos"), list) else []:
+        if isinstance(a, dict) and isinstance(a.get("url"), str):
+            a["url"] = antigas.get(a["url"], a["url"])
+
+
 def carregar_config(pasta):
     """Lê `config.json`; se não existir, grava os padrões. Chaves ausentes usam o padrão.
     Valor inválido levanta `ValueError` com a chave e o motivo (em vez de matar o laço horas depois)."""
@@ -127,6 +136,7 @@ def carregar_config(pasta):
             raise ValueError("config.json deve ser um objeto JSON ({...})")
         desconhecidas = sorted(set(lido) - set(CONFIG_PADRAO))
         cfg.update(lido)
+        _passar_para_www(cfg)
     else:
         desconhecidas = []
         _gravar_json(arq, cfg)

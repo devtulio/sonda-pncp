@@ -591,6 +591,19 @@ class TestGraficoBarras(unittest.TestCase):
                          ["ok", "ok", "lento", "lento", "falha", "vazio"])
 
 
+class TestEnderecoSemWww(unittest.TestCase):
+    def test_config_antigo_passa_para_www_so_no_endereco_padrao(self):
+        with tempfile.TemporaryDirectory() as d:
+            alvos = json.loads(json.dumps(core.CONFIG_PADRAO["alvos"]))
+            for a in alvos:
+                a["url"] = a["url"].replace("//www.pncp.", "//pncp.")
+            alvos[-1]["url"] = meu = "https://pncp.gov.br/api/pncp/v1/meu"
+            (Path(d) / "config.json").write_text(json.dumps({"alvos": alvos}), encoding="utf-8")
+            lidos = {a["id"]: a["url"] for a in core.carregar_config(d)["alvos"]}
+        self.assertEqual(lidos["portal"], "https://www.pncp.gov.br/app/")
+        self.assertEqual(lidos[alvos[-1]["id"]], meu)
+
+
 class TestOrgaoDeTeste(Base):
     def test_padrao_gera_as_mesmas_urls_de_sempre(self):
         itens = [x for x in core.ALVOS_PADRAO if x["id"] == "api_itens"][0]

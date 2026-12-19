@@ -1,4 +1,4 @@
-SONDA PNCP v1.10.1
+SONDA PNCP v1.10.2
 ==================
 Mede a disponibilidade do PNCP (portal + APIs) em segundo plano e grava um log por dia.
 
